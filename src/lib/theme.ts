@@ -15,7 +15,9 @@ export function resolveDark(pref: ThemePref): boolean {
 
 export function applyTheme(pref: ThemePref) {
   if (typeof document === "undefined") return;
-  document.documentElement.classList.toggle("dark", resolveDark(pref));
+  const dark = resolveDark(pref);
+  document.documentElement.classList.toggle("dark", dark);
+  document.documentElement.style.colorScheme = dark ? "dark" : "light";
 }
 
 /** 主题：默认跟随系统，可切换 系统/浅色/深色，持久化到 localStorage。 */

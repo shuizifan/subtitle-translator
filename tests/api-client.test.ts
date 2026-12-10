@@ -52,6 +52,7 @@ describe("API 客户端预算和配置", () => {
     expect(resolveLlmConfig({ ...profile, generation: { ...defaultGeneration(), temperature: 1 }, modelConfigs: {} }, legacy).generation).toEqual(defaultGeneration());
   });
   it("规范化地址但不强补v1，拒绝带query的地址", () => {
+    expect(buildChatCompletionsUrl("https://api.deepseek.com")).toBe("https://api.deepseek.com/chat/completions");
     expect(buildChatCompletionsUrl(" https://open.bigmodel.cn/api/paas/v4/ ")).toBe("https://open.bigmodel.cn/api/paas/v4/chat/completions");
     expect(buildChatCompletionsUrl("https://example.com/v1/chat/completions/")).toBe("https://example.com/v1/chat/completions");
     expect(() => buildChatCompletionsUrl("https://example.com/v1?key=secret")).toThrow();

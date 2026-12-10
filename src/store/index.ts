@@ -162,6 +162,8 @@ interface AppState extends SettingsSnapshot {
   clearTranslations: (ids: number[]) => void;
   /** 恢复被清理排除的条目 */
   restoreExcluded: (id?: number) => void;
+  /** 手动排除或恢复单条字幕（不参与翻译与导出） */
+  toggleEntryExcluded: (id: number) => void;
 
   setGlossary: (entries: GlossaryEntry[]) => void;
   setGlossaryCandidates: (entries: GlossaryEntry[]) => void;
@@ -171,6 +173,8 @@ interface AppState extends SettingsSnapshot {
 
   /** 快捷改单项参数（不走设置弹窗草稿） */
   setParams: (p: Partial<TranslateParams>) => void;
+  /** 快捷改双语排版选项（导出菜单即时切换） */
+  setBilingual: (p: Partial<BilingualParams>) => void;
   /** 改源字幕清理选项（改完需由调用方重新解析当前文件） */
   setCleanup: (p: Partial<CleanupOptions>) => void;
 
@@ -340,6 +344,21 @@ export const useAppStore = create<AppState>()(
           };
         }),
 
+      toggleEntryExcluded: (id) =>
+        set((s) => {
+          if (!s.document) return {};
+          const entry = s.document.entries.find((e) => e.id === id);
+          if (!entry) return {};
+          if (entry.excluded) {
+            entry.excluded = false;
+            entry.excludedReason = undefined;
+          } else {
+            entry.excluded = true;
+            entry.excludedReason = "手动排除";
+          }
+          return { docVersion: s.docVersion + 1 };
+        }),
+
       setGlossary: (entries) => set({ glossary: entries }),
       setGlossaryCandidates: (entries) => set({ glossaryCandidates: entries }),
       setGlossaryStatus: (status, error) =>
@@ -353,6 +372,7 @@ export const useAppStore = create<AppState>()(
       setQaFindings: (findings) => set({ qaFindings: findings, qaRan: true }),
 
       setParams: (p) => set((s) => ({ params: { ...s.params, ...p } })),
+      setBilingual: (p) => set((s) => ({ bilingual: { ...s.bilingual, ...p } })),
       setCleanup: (p) => set((s) => ({ cleanup: { ...s.cleanup, ...p } })),
 
       selectProfile: (id) => set({ activeProfileId: id }),

@@ -4,65 +4,366 @@
 
 :root {
   color-scheme: light;
-  --ui-surface: #ffffff;
-  --ui-border: #dce3eb;
+  --brand-accent: #0d9488;
   --ui-focus: #0d9488;
-  --toolbar-height: 64px;
+  --toolbar-height: 76px;
   --sticky-header-height: 0px;
+
+  /* Liquid Glass Light Palette */
+  --lg-canvas: #edf2f9;
+  --lg-text-primary: #0f172a;
+  --lg-text-secondary: #475569;
+  --lg-glass-bar: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(248, 251, 255, 0.64) 55%, rgba(240, 249, 255, 0.72) 100%);
+  --lg-glass-panel: linear-gradient(160deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.58) 100%);
+  --lg-glass-subtle: rgba(241, 246, 252, 0.66);
+  --lg-glass-popover: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(246, 250, 255, 0.86) 100%);
+  --lg-glass-input: rgba(255, 255, 255, 0.72);
+  --lg-glass-input-hover: rgba(255, 255, 255, 0.9);
+  --lg-border-outer: rgba(255, 255, 255, 0.78);
+  --lg-border-hairline: rgba(148, 163, 184, 0.26);
+  --lg-specular-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 0 rgba(255, 255, 255, 0.35), inset 1px 0 0 0 rgba(255, 255, 255, 0.45);
+  --lg-shadow-float: 0 18px 44px -14px rgba(15, 23, 42, 0.12), 0 4px 14px -4px rgba(14, 116, 144, 0.08), 0 0 0 1px rgba(148, 163, 184, 0.18);
+  --lg-shadow-panel: 0 12px 34px -12px rgba(15, 23, 42, 0.09), 0 2px 8px -2px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(148, 163, 184, 0.17);
+  --lg-shadow-pill: 0 3px 10px -2px rgba(15, 23, 42, 0.07), 0 0 0 1px rgba(148, 163, 184, 0.22);
+  --lg-shadow-glow: 0 10px 26px -6px rgba(13, 148, 136, 0.38), 0 2px 8px -2px rgba(14, 165, 233, 0.25);
+
+  --scrollbar-thumb: rgba(100, 116, 139, 0.44);
+  --scrollbar-track: transparent;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--brand-accent);
 }
+
 .dark {
   color-scheme: dark;
-  --ui-surface: #0f172a;
-  --ui-border: #475569;
+  --brand-accent: #2dd4bf;
   --ui-focus: #2dd4bf;
+
+  /* Liquid Glass Dark Palette */
+  --lg-canvas: #060b16;
+  --lg-text-primary: #f1f5f9;
+  --lg-text-secondary: #94a3b8;
+  --lg-glass-bar: linear-gradient(135deg, rgba(15, 25, 46, 0.76) 0%, rgba(11, 19, 36, 0.66) 55%, rgba(16, 30, 52, 0.74) 100%);
+  --lg-glass-panel: linear-gradient(160deg, rgba(17, 27, 48, 0.72) 0%, rgba(11, 18, 34, 0.58) 100%);
+  --lg-glass-subtle: rgba(15, 23, 42, 0.58);
+  --lg-glass-popover: linear-gradient(165deg, rgba(18, 29, 52, 0.92) 0%, rgba(11, 19, 36, 0.88) 100%);
+  --lg-glass-input: rgba(15, 24, 44, 0.68);
+  --lg-glass-input-hover: rgba(22, 34, 60, 0.84);
+  --lg-border-outer: rgba(255, 255, 255, 0.14);
+  --lg-border-hairline: rgba(148, 163, 184, 0.18);
+  --lg-specular-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 0 rgba(255, 255, 255, 0.05), inset 1px 0 0 0 rgba(255, 255, 255, 0.08);
+  --lg-shadow-float: 0 22px 52px -14px rgba(0, 0, 0, 0.58), 0 6px 18px -4px rgba(13, 148, 136, 0.14), 0 0 0 1px rgba(255, 255, 255, 0.09);
+  --lg-shadow-panel: 0 16px 40px -12px rgba(0, 0, 0, 0.48), 0 2px 10px -2px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --lg-shadow-pill: 0 4px 12px -2px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --lg-shadow-glow: 0 10px 28px -6px rgba(20, 184, 166, 0.42), 0 2px 10px -2px rgba(56, 189, 248, 0.28);
+
+  --scrollbar-thumb: rgba(148, 163, 184, 0.38);
+  --scrollbar-track: transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  background-color: var(--lg-canvas);
+  color: var(--lg-text-primary);
   overflow-wrap: anywhere;
-  @apply bg-white text-slate-900 antialiased transition-colors dark:bg-slate-900 dark:text-slate-100;
+  @apply antialiased;
 }
 
-/* 共享控件样式，深浅主题均保证文字/边框/背景对比度可读 */
+/* ============================================================
+   流体环境光画布（Liquid Ambient Canvas）
+   ============================================================ */
+.liquid-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 680px at 12% -8%, rgba(45, 212, 191, 0.18), transparent 62%),
+    radial-gradient(1000px 640px at 88% 4%, rgba(56, 189, 248, 0.18), transparent 60%),
+    radial-gradient(960px 660px at 52% 104%, rgba(99, 102, 241, 0.13), transparent 64%),
+    var(--lg-canvas);
+}
+
+.dark .liquid-ambient {
+  background:
+    radial-gradient(1200px 720px at 10% -10%, rgba(20, 184, 166, 0.18), transparent 60%),
+    radial-gradient(1050px 680px at 90% 2%, rgba(14, 165, 233, 0.16), transparent 58%),
+    radial-gradient(980px 700px at 50% 108%, rgba(79, 70, 229, 0.18), transparent 64%),
+    var(--lg-canvas);
+}
+
+.liquid-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.dark .liquid-orb {
+  opacity: 0.36;
+}
+
+.liquid-orb-1 {
+  top: -8%;
+  left: 6%;
+  width: min(46vw, 520px);
+  height: min(46vw, 520px);
+  background: radial-gradient(circle at 35% 35%, rgba(45, 212, 191, 0.45), rgba(14, 165, 233, 0.12) 70%, transparent);
+  animation: orb-drift-1 26s ease-in-out infinite alternate;
+}
+
+.liquid-orb-2 {
+  top: 18%;
+  right: -6%;
+  width: min(42vw, 480px);
+  height: min(42vw, 480px);
+  background: radial-gradient(circle at 60% 40%, rgba(56, 189, 248, 0.38), rgba(129, 140, 248, 0.14) 72%, transparent);
+  animation: orb-drift-2 32s ease-in-out infinite alternate;
+}
+
+.liquid-orb-3 {
+  bottom: -14%;
+  left: 28%;
+  width: min(50vw, 560px);
+  height: min(50vw, 560px);
+  background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.28), rgba(20, 184, 166, 0.1) 70%, transparent);
+  animation: orb-drift-1 36s ease-in-out infinite alternate-reverse;
+}
+
+.liquid-grid-sheen {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, black 20%, transparent 85%);
+}
+
+@keyframes orb-drift-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(32px, 24px, 0) scale(1.07); }
+}
+
+@keyframes orb-drift-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-28px, 30px, 0) scale(1.06); }
+}
+
+/* ============================================================
+   液态玻璃组件层（Liquid Glass Material Primitives）
+   ============================================================ */
 @layer components {
   .workspace-shell {
-    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1560px] px-3 sm:px-5 lg:px-7;
   }
+
+  /* 悬浮顶栏与控制舱材质：高折射高饱和 + 顶部高光棱线 */
+  .glass-bar {
+    background: var(--lg-glass-bar);
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid var(--lg-border-outer);
+    box-shadow: var(--lg-specular-inset), var(--lg-shadow-float);
+  }
+
+  /* 主工作台玻璃面板：圆润折射卡片 */
+  .glass-panel,
   .card {
-    @apply rounded-xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-800;
+    background: var(--lg-glass-panel);
+    backdrop-filter: blur(24px) saturate(175%);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    border: 1px solid var(--lg-border-outer);
+    box-shadow: var(--lg-specular-inset), var(--lg-shadow-panel);
+    @apply rounded-3xl;
   }
+
+  .card {
+    @apply p-5;
+  }
+
+  /* 内嵌凹槽玻璃层：用于分段开关底槽、诊断区、代码块、筛选栏 */
+  .glass-subtle {
+    background: var(--lg-glass-subtle);
+    border: 1px solid var(--lg-border-hairline);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+    @apply rounded-2xl;
+  }
+
+  .dark .glass-subtle {
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
+  }
+
+  /* 悬浮菜单与气泡：更高不透明度保证叠字清晰可读 */
+  .glass-popover {
+    background: var(--lg-glass-popover);
+    backdrop-filter: blur(32px) saturate(200%);
+    -webkit-backdrop-filter: blur(32px) saturate(200%);
+    border: 1px solid var(--lg-border-outer);
+    box-shadow: var(--lg-specular-inset), var(--lg-shadow-float);
+    @apply rounded-2xl;
+  }
+
+  /* 胶囊微标与快捷切换键 */
+  .glass-pill {
+    background: var(--lg-glass-input);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    border: 1px solid var(--lg-border-outer);
+    box-shadow: var(--lg-specular-inset), var(--lg-shadow-pill);
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-slate-700 transition dark:text-slate-200;
+  }
+
   .label {
-    @apply mb-1 block text-sm font-medium text-slate-700 dark:text-slate-300;
+    @apply mb-1.5 block text-xs font-semibold tracking-wide text-slate-600 dark:text-slate-300;
   }
+
   .input {
-    border-color: var(--ui-border);
-    @apply w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-teal-600 focus:ring-1 focus:ring-teal-600 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-slate-300 dark:focus:ring-slate-300;
+    background: var(--lg-glass-input);
+    border: 1px solid var(--lg-border-hairline);
+    box-shadow: inset 0 1px 1.5px rgba(15, 23, 42, 0.04), 0 1px 0 rgba(255, 255, 255, 0.55);
+    @apply w-full rounded-xl px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:bg-[var(--lg-glass-input-hover)] focus:border-teal-500 focus:bg-white/90 focus:ring-2 focus:ring-teal-500/25 dark:text-slate-100 dark:shadow-none dark:placeholder:text-slate-500 dark:focus:border-teal-400 dark:focus:bg-slate-900/90 dark:focus:ring-teal-400/25;
   }
+
   .btn {
-    @apply inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-10 shrink-0 select-none items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-45;
   }
+
+  /* 主液态虹彩按钮：青蓝渐变折射 + 顶部镜面内高光 */
   .btn-primary {
-    @apply btn bg-slate-900 text-white hover:bg-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white;
+    background: linear-gradient(135deg, #0d9488 0%, #0284c7 58%, #4f46e5 100%);
+    box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45), inset 0 -1px 0.5px rgba(0, 0, 0, 0.18), var(--lg-shadow-glow);
+    @apply btn border border-white/25 text-white hover:brightness-110;
   }
+
+  /* 次级液态玻璃按钮：晶透半透明 + 镜面边缘 */
   .btn-secondary {
-    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
+    background: var(--lg-glass-input);
+    backdrop-filter: blur(16px) saturate(165%);
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    border: 1px solid var(--lg-border-outer);
+    box-shadow: var(--lg-specular-inset), var(--lg-shadow-pill);
+    @apply btn text-slate-700 hover:bg-white/90 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800/90 dark:hover:text-white;
   }
+
+  /* 警示/停止液态按钮 */
+  .btn-danger {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(244, 63, 94, 0.22));
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    @apply btn border border-red-400/45 text-red-700 hover:bg-red-500/20 dark:border-red-400/35 dark:text-red-300 dark:hover:bg-red-500/25;
+  }
+
+  .btn-ghost {
+    @apply btn rounded-xl px-2.5 py-1.5 text-slate-600 hover:bg-white/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white;
+  }
+
   .section-title {
     @apply mb-3 flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-slate-100;
   }
+
   .step-badge {
-    @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white dark:bg-slate-100 dark:text-slate-900;
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    @apply flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-white shadow-sm;
   }
+}
+
+/* ============================================================
+   原生 <dialog> 顶层弹窗与无障碍规范
+   ============================================================ */
+dialog.glass-dialog {
+  padding: 0;
+  border: 1px solid var(--lg-border-outer);
+  background: var(--lg-glass-popover);
+  color: var(--lg-text-primary);
+  backdrop-filter: blur(36px) saturate(200%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  box-shadow: var(--lg-specular-inset), var(--lg-shadow-float);
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(8px) saturate(130%);
+  -webkit-backdrop-filter: blur(8px) saturate(130%);
+}
+
+.dark dialog::backdrop {
+  background: rgba(2, 6, 23, 0.62);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.glass-dialog[open] {
+    animation: glass-dialog-in 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes glass-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Tab 激活态：兼具形状下划线与色彩对比，兼容高对比强制色彩模式 */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.65rem 0.2rem;
+  border-block-end: 2.5px solid var(--brand-accent);
+  border-radius: 9999px;
+}
+
+/* 仅对首屏折叠线以下的字幕行开启延迟渲染，避免阻塞首屏绘制 */
+.subtitle-row-deferred {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 54px;
 }
 
 :where(button, summary, a, select, input, textarea):focus-visible {
   outline: 2px solid var(--ui-focus);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 @media (pointer: coarse) {
-  button, select, summary { min-height: 44px; }
+  button, select, summary {
+    min-height: 44px;
+  }
 }

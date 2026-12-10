@@ -27,7 +27,7 @@ export function resolveLlmConfig(profile: ProfileConfig, legacy?: { temperature?
 export function buildChatCompletionsUrl(baseURL: string): string {
   const u = new URL(baseURL.trim());
   if (!["https:", "http:"].includes(u.protocol) || u.username || u.password || u.search || u.hash) throw new Error("Base URL 需为不含账号、查询参数或片段的 http/https 地址");
-  u.pathname = u.pathname.replace(/\/+$/, "");
-  if (!u.pathname.endsWith("/chat/completions")) u.pathname += "/chat/completions";
+  const cleanPath = u.pathname.replace(/\/+$/, "");
+  u.pathname = cleanPath.endsWith("/chat/completions") ? cleanPath : `${cleanPath}/chat/completions`;
   return u.toString();
 }
