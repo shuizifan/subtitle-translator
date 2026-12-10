@@ -53,10 +53,10 @@ describe("导出组装", () => {
     expect(exportName("Movie.srt", "translated", "srt", { ...settings, exportBaseName: '片名/季:1\\集?*"<>|\u0000' })).toBe("片名_季_1_集_______.AI中文.chs.srt");
   });
 
-  it("双语：单轨两行、跳过被排除条目", () => {
+  it("双语：单轨两行、跳过被排除条目，默认启用译文白/金黄原文分色", () => {
     const out = buildExport(doc, "Movie.2019.eng.srt", "bilingual", settings);
     expect(out.filename).toBe("Movie.2019.AI中英双语.chs.srt");
-    expect(out.content).toContain("你好啊\nHello there");
+    expect(out.content).toContain('<font color="#FFFFFF">你好啊</font>\n<font color="#D4A52A">Hello there</font>');
     expect(out.content).not.toContain("opensubtitles");
     // 只有一条 cue
     expect(out.content.trim().split("\n\n")).toHaveLength(1);

@@ -24,6 +24,7 @@ import { LANGUAGE_CODES, autoDescriptor } from "@/core/naming";
 import {
   ASS_SIZE_PRESETS,
   COLOR_SCHEMES,
+  DEFAULT_STYLE,
   TRANSLATION_WHITE,
   type AssStyleConfig,
   type StyleConfig,
@@ -843,8 +844,9 @@ function BilingualTab({
     });
   };
 
+  const noColorSchemeName = COLOR_SCHEMES.find((s) => !s.enableSrtColor)?.name ?? COLOR_SCHEMES[0].name;
   const activeSchemeValue = !style.enableSrtColor
-    ? COLOR_SCHEMES[0].name
+    ? noColorSchemeName
     : COLOR_SCHEMES.some((s) => s.name === style.scheme)
       ? style.scheme
       : "自定义";
@@ -923,7 +925,7 @@ function BilingualTab({
         <select className="input" value={activeSchemeValue} onChange={(e) => applyScheme(e.target.value)}>
           {COLOR_SCHEMES.map((s) => (
             <option key={s.name} value={s.name}>
-              {s.name}
+              {s.name === DEFAULT_STYLE.scheme ? `${s.name}（默认）` : s.name}
             </option>
           ))}
           <option value="自定义">自定义颜色</option>

@@ -27,7 +27,7 @@ export interface StyleConfig {
 export const TRANSLATION_WHITE = "#FFFFFF";
 
 /**
- * 配色方案：译文恒为白色，原文用金黄 / 墨绿等彩色作区分。默认「不分色」。
+ * 配色方案：译文恒为白色，原文用金黄 / 墨绿等彩色作区分。默认「译文白 / 金黄原文」。
  * 译文是观众主要阅读对象，保持纯白最清晰；原文压一层彩色作参考。
  */
 export const COLOR_SCHEMES: Array<{
@@ -37,7 +37,7 @@ export const COLOR_SCHEMES: Array<{
   translation: LanguageStyle;
 }> = [
   {
-    name: "不分色（默认）",
+    name: "不分色",
     enableSrtColor: false,
     original: {},
     translation: {},
@@ -69,10 +69,10 @@ export const COLOR_SCHEMES: Array<{
 ];
 
 export const DEFAULT_STYLE: StyleConfig = {
-  scheme: COLOR_SCHEMES[0].name,
-  enableSrtColor: false,
-  original: {},
-  translation: {},
+  scheme: COLOR_SCHEMES[1].name,
+  enableSrtColor: true,
+  original: { ...COLOR_SCHEMES[1].original },
+  translation: { ...COLOR_SCHEMES[1].translation },
 };
 
 /**
