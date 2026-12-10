@@ -241,23 +241,25 @@ export function GlassMenuItem({
       aria-checked={role === "menuitem" ? undefined : checked}
       disabled={disabled}
       onClick={onClick}
-      className={`group flex w-full items-start gap-2.5 rounded-xl px-3 py-2 text-left text-sm transition focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-45 ${
+      className={`group flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left text-sm transition-colors focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-45 ${
         danger
-          ? "text-red-600 hover:bg-red-500/12 focus-visible:bg-red-500/12 dark:text-red-400"
-          : "text-slate-700 hover:bg-teal-500/10 hover:text-slate-950 focus-visible:bg-teal-500/12 dark:text-slate-200 dark:hover:bg-teal-400/15 dark:hover:text-white"
+          ? "text-red-600 hover:bg-red-500/10 focus-visible:bg-red-500/10 dark:text-red-400"
+          : "text-slate-700 hover:bg-slate-900/5 hover:text-slate-950 focus-visible:bg-slate-900/5 dark:text-slate-200 dark:hover:bg-white/10 dark:hover:text-white"
       }`}
     >
-      <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center text-slate-400 group-hover:text-teal-600 dark:text-slate-400 dark:group-hover:text-teal-300">
-        {role !== "menuitem" ? (
-          checked ? (
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2">
-              <path d="m3.5 8.5 3 3 6-6.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          ) : null
-        ) : (
-          icon
-        )}
-      </span>
+      {(icon || role !== "menuitem") && (
+        <span className="flex h-4 w-4 shrink-0 items-center justify-center text-slate-400">
+          {role !== "menuitem" ? (
+            checked ? (
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="m3.5 8.5 3 3 6-6.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ) : null
+          ) : (
+            icon
+          )}
+        </span>
+      )}
       <span className="min-w-0 flex-1">
         <span className="flex items-center justify-between gap-2">
           <span className="font-medium leading-5">{label}</span>
