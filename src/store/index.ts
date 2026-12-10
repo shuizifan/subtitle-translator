@@ -162,6 +162,8 @@ interface AppState extends SettingsSnapshot {
   clearTranslations: (ids: number[]) => void;
   /** 恢复被清理排除的条目 */
   restoreExcluded: (id?: number) => void;
+  /** 手动排除或恢复单条字幕 */
+  toggleEntryExcluded: (id: number) => void;
 
   setGlossary: (entries: GlossaryEntry[]) => void;
   setGlossaryCandidates: (entries: GlossaryEntry[]) => void;
@@ -338,6 +340,21 @@ export const useAppStore = create<AppState>()(
             cleanupMarks: s.cleanupMarks.filter((m) => m.action !== "drop" || (id != null && m.id !== id)),
             docVersion: s.docVersion + 1,
           };
+        }),
+
+      toggleEntryExcluded: (id) =>
+        set((s) => {
+          if (!s.document) return {};
+          const entry = s.document.entries.find((e) => e.id === id);
+          if (!entry) return {};
+          if (entry.excluded) {
+            entry.excluded = false;
+            entry.excludedReason = undefined;
+          } else {
+            entry.excluded = true;
+            entry.excludedReason = "手动排除";
+          }
+          return { docVersion: s.docVersion + 1 };
         }),
 
       setGlossary: (entries) => set({ glossary: entries }),

@@ -277,8 +277,7 @@ function ServiceTab({
     });
   };
 
-  const addProfile = () => {
-    const preset = SERVICE_PRESETS[1] ?? SERVICE_PRESETS[0]; // 默认 DeepSeek
+  const addPresetProfile = (preset?: (typeof SERVICE_PRESETS)[number]) => {
     const defaultGen = preset?.models.find((m) => m.id === preset.model)?.generation;
     const np = newProfile(
       preset
@@ -292,7 +291,7 @@ function ServiceTab({
     );
     patch({
       apiProfiles: [...draft.apiProfiles, np],
-      activeProfileId: draft.activeProfileId ?? np.id,
+      activeProfileId: np.id,
     });
   };
 
@@ -545,9 +544,25 @@ function ServiceTab({
         );
       })}
 
-      <button type="button" className="btn-secondary text-xs" onClick={addProfile}>
-        + 添加服务
-      </button>
+      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+        {SERVICE_PRESETS.map((sp) => (
+          <button
+            key={sp.label}
+            type="button"
+            className="btn-secondary min-h-8 px-2.5 py-1 text-xs"
+            onClick={() => addPresetProfile(sp)}
+          >
+            + {sp.label}
+          </button>
+        ))}
+        <button
+          type="button"
+          className="btn-secondary min-h-8 px-2.5 py-1 text-xs"
+          onClick={() => addPresetProfile()}
+        >
+          + 自定义
+        </button>
+      </div>
     </div>
   );
 }
@@ -834,8 +849,35 @@ function BilingualTab({
       ? style.scheme
       : "自定义";
 
+  const previewOrigColor = style.enableSrtColor ? (style.original.primaryColor ?? ORIG_FALLBACK) : "#E2E8F0";
+  const previewTransColor = style.enableSrtColor ? (style.translation.primaryColor ?? TRANSLATION_WHITE) : "#FFFFFF";
+  const previewLines =
+    bilingual.layout === "translated-only"
+      ? [{ key: "t", text: "这是一句双语字幕预览效果。", color: previewTransColor, main: true }]
+      : bilingual.order === "translation-first"
+        ? [
+            { key: "t", text: "这是一句双语字幕预览效果。", color: previewTransColor, main: true },
+            { key: "o", text: "This is a live bilingual subtitle preview.", color: previewOrigColor, main: false },
+          ]
+        : [
+            { key: "o", text: "This is a live bilingual subtitle preview.", color: previewOrigColor, main: false },
+            { key: "t", text: "这是一句双语字幕预览效果。", color: previewTransColor, main: true },
+          ];
+
   return (
     <div className="space-y-4">
+      {/* 轻量静态双语配色与顺序预览条（零滤镜开销） */}
+      <div className="rounded-xl bg-slate-950 px-4 py-3 text-center">
+        {previewLines.map((line) => (
+          <div
+            key={line.key}
+            className={line.main ? "text-sm font-semibold leading-snug" : "text-xs leading-snug opacity-95"}
+            style={{ color: line.color }}
+          >
+            {line.text}
+          </div>
+        ))}
+      </div>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label className="label">双语布局</label>
